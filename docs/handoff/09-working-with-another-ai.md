@@ -2,7 +2,7 @@
 
 ## Start in any coding tool
 
-1. Clone the [Flow source repository](https://github.com/rafascezar/liquid-light-nodes-lab) and open the checkout as the workspace. Use a branch for code changes.
+1. Clone the [Flow source repository](https://github.com/rafascezar/Flow) and open the checkout as the workspace. Use a branch for code changes.
 2. Ask the tool to read `AGENTS.md`, `HANDOFF.md` and this guide. Point it to the relevant [architecture](02-architecture.md), [node reference](../reference/nodes.md) and tests.
 3. Run `npm ci`, then `npm test`. Use `npm run dev` for local editing and import a bundled graph from [examples](../../examples/README.md). Use `npm run build` to verify a release candidate and follow the [versioning contract](11-releases-and-versioning.md).
 4. Keep a reproducible example, the checks you ran and any remaining limits with the change. Use local project data unless you are intentionally testing the authenticated cloud workflow.

@@ -45,7 +45,7 @@ Current document organization: see [independent projects and snapshots](docs/han
 
 ## Continue from GitHub
 
-Clone [rafascezar/liquid-light-nodes-lab](https://github.com/rafascezar/liquid-light-nodes-lab), open the checkout in your editor or coding assistant, and give it [the continuation brief](docs/handoff/09-working-with-another-ai.md). The source map, tests, and examples are all in that checkout. Work on a branch and keep personal studies and cloud exports outside the repository.
+Clone [rafascezar/Flow](https://github.com/rafascezar/Flow), open the checkout in your editor or coding assistant, and give it [the continuation brief](docs/handoff/09-working-with-another-ai.md). The source map, tests, and examples are all in that checkout. Work on a branch and keep personal studies and cloud exports outside the repository.
 
 GitHub's public source and the owner-only Sites deployment are separate. See [GitHub import provenance](GITHUB_IMPORT.md) and the [deployment and migration guide](docs/handoff/07-running-deploying-and-migrating.md).
 
