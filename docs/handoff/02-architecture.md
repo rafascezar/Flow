@@ -25,7 +25,9 @@ Rendered image values are recipes/layers rather than already-rendered image buff
 | --- | --- | --- |
 | `src/main.jsx`, `index.html` | React entry and document shell | Changing app startup/metadata |
 | `src/App.jsx` | Document state, selection, history, dialogs, source import, preview loop and top-level orchestration | Changing editing behaviour or command routing |
-| `src/model.js` | Registry composition, types, constructors, connection validation, migration, evaluation/cache, native/output transforms and history | Adding a type/node or changing graph semantics |
+| `src/model.js` | Graph construction, connection validation, import cleanup, editor commands and history. Re-exports the schema and evaluator API. | Changing how graphs are constructed, edited or loaded |
+| `src/node-schema.js` | Node registry, port and parameter definitions, and transform defaults | Changing the schema or controls for a node |
+| `src/evaluator.js` | Graph traversal, dependency caches, geometry evaluation and render timeline metadata | Changing how a graph produces geometry and render layers |
 | `src/primitives.js` | Unified Shapes schema, visibility and procedural point generation | Changing primitive construction or mode-specific controls |
 | `src/extended.js` | Additional node schemas, path sanitization and Bézier sampling | Changing glass/effect/Fluid/source definitions or vector bounds |
 | `src/signals.js` | Seeded scalar expressions, field sampling, context and compiled sampler cache | Adding a scalar generator/domain or field-weight behaviour |

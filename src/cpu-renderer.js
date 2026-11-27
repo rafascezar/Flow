@@ -1,10 +1,11 @@
+import {sampleColour} from './colour.js';
 import {needsGeometryContext} from './render-budget.js';
 import {W,H,clamp} from './model.js';
 import {fieldSample,sampleSignal,signalFunction,pathCoordinates,shapeContext} from './signals.js';
 const mix=(a,b,t)=>a+(b-a)*t;
 const value=(o,k,c,fallback=0)=>{const v=o?.bindings?.[k];return v?sampleSignal(v,c):o?.params?.[k]??fallback;};
 function bilinear(data,w,h,x,y,stride=1,channel=0){x=clamp(x,0,w-1);y=clamp(y,0,h-1);const ix=Math.floor(x),iy=Math.floor(y),jx=Math.min(w-1,ix+1),jy=Math.min(h-1,iy+1),a=(iy*w+ix)*stride+channel,b=(iy*w+jx)*stride+channel,c=(jy*w+ix)*stride+channel,d=(jy*w+jx)*stride+channel;return mix(mix(data[a],data[b],x-ix),mix(data[c],data[d],x-ix),y-iy);}
-function colour(layer,c){let t=layer.palette.mapping?sampleSignal(layer.palette.mapping,c):c.position[0]/W*.5+c.position[1]/H*.5;t+=layer.palette.offsetSource?sampleSignal(layer.palette.offsetSource,c):layer.palette.offset||0;t+=c.time*(layer.params.speed||0);t=clamp(t,0,1)*2;const i=Math.min(1,Math.floor(t)),f=t-i,a=layer.palette.colors[i],b=layer.palette.colors[i+1];return [1,3,5].map(j=>mix(parseInt(a.slice(j,j+2),16),parseInt(b.slice(j,j+2),16),f));}
+function colour(layer,c){if(layer.palette.modern)return sampleColour(layer.palette,c,layer.params.speed||0);let t=layer.palette.mapping?sampleSignal(layer.palette.mapping,c):c.position[0]/W*.5+c.position[1]/H*.5;t+=layer.palette.offsetSource?sampleSignal(layer.palette.offsetSource,c):layer.palette.offset||0;t+=c.time*(layer.params.speed||0);t=clamp(t,0,1)*2;const i=Math.min(1,Math.floor(t)),f=t-i,a=layer.palette.colors[i],b=layer.palette.colors[i+1];return [1,3,5].map(j=>mix(parseInt(a.slice(j,j+2),16),parseInt(b.slice(j,j+2),16),f));}
 // Same source SDF and graph clock as the GPU renderer. The fallback keeps a real
 // pressure-projected velocity grid and advected dye rather than a decorative animation.
 export class CPUEngine{

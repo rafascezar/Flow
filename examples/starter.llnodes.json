@@ -44,6 +44,48 @@
           "detail": 256,
           "individualRadii": false,
           "reverse": false,
+          "fillColour": "#ffffff",
+          "fillOpacity": 1,
+          "fillPaintMode": "solid",
+          "fillStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "fillAngle": 0,
+          "fillOffset": 0,
+          "fillRepeat": "clamp",
+          "fillInterpolation": "linear",
+          "fillProjection": "canvas",
+          "fillGradientScale": 1.85,
+          "fillGradientSmooth": 0.65,
+          "fillColourDrift": 0,
+          "strokeColour": "#ffffff",
+          "strokeOpacity": 1,
+          "strokePaintMode": "solid",
+          "strokeStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "strokeAngle": 0,
+          "strokeOffset": 0,
+          "strokeRepeat": "clamp",
+          "strokeInterpolation": "linear",
+          "strokeProjection": "canvas",
+          "strokeGradientScale": 1.85,
+          "strokeGradientSmooth": 0.65,
+          "strokeColourDrift": 0,
           "scale": 1
         }
       }
@@ -61,6 +103,28 @@
         "bypassed": false,
         "params": {
           "width": 48,
+          "overrideColour": false,
+          "strokeColour": "#ffffff",
+          "strokeOpacity": 1,
+          "strokePaintMode": "solid",
+          "strokeStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "strokeAngle": 0,
+          "strokeOffset": 0,
+          "strokeRepeat": "clamp",
+          "strokeInterpolation": "linear",
+          "strokeProjection": "canvas",
+          "strokeGradientScale": 1.85,
+          "strokeGradientSmooth": 0.65,
+          "strokeColourDrift": 0,
           "canvasX": 0,
           "canvasY": 0,
           "canvasScale": 1,
@@ -123,13 +187,13 @@
         "y": 80
       },
       "data": {
-        "kind": "deform",
-        "label": "Deform",
+        "kind": "displace",
+        "label": "Displace",
         "bypassed": false,
         "params": {
-          "amount": 27,
-          "frequency": 2.2,
-          "speed": 0.12,
+          "amount": 54,
+          "midpoint": 0.5,
+          "direction": "normal",
           "canvasX": 0,
           "canvasY": 0,
           "canvasScale": 1,
@@ -146,7 +210,7 @@
       },
       "data": {
         "kind": "optical",
-        "label": "Optical",
+        "label": "Contour Light",
         "bypassed": false,
         "params": {
           "glow": 38,
@@ -156,7 +220,11 @@
           "stretch": 30,
           "speed": 0.035,
           "background": "#070b22",
-          "renderer": "canvas"
+          "renderer": "canvas",
+          "localColour": "#ffffff",
+          "localOpacity": 1,
+          "legacyPalette": false,
+          "colourSource": "inherit"
         }
       }
     },
@@ -212,7 +280,12 @@
           "a": "#071678",
           "b": "#147aff",
           "c": "#cbf8ff",
-          "offset": 0
+          "offset": 0,
+          "stops": [],
+          "angle": 45,
+          "interpolation": "linear",
+          "repeat": "clamp",
+          "opacity": 1
         }
       }
     },
@@ -235,67 +308,97 @@
           "phase": 0
         }
       }
+    },
+    {
+      "id": "wave1",
+      "type": "effect",
+      "position": {
+        "x": 820,
+        "y": 480
+      },
+      "data": {
+        "kind": "wave",
+        "label": "Wave",
+        "bypassed": false,
+        "params": {
+          "domain": "spatial",
+          "wave": "sine",
+          "frequency": 2.2,
+          "speed": 0.12,
+          "angle": 45,
+          "phase": 0,
+          "min": 0,
+          "max": 1
+        }
+      }
     }
   ],
   "edges": [
     {
-      "id": "edge-5fe42d8b-c",
+      "id": "edge-e9a7e6b6-6",
+      "source": "wave1",
+      "target": "deform1",
+      "sourceHandle": "out",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-6a1d2700-6",
       "source": "circle1",
       "target": "outline1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-84250993-d",
+      "id": "edge-ae28f8be-2",
       "source": "outline1",
       "target": "trim1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-c86f2562-7",
+      "id": "edge-5ee7f682-4",
       "source": "trim1",
       "target": "copy1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-fa187999-1",
+      "id": "edge-c9988fd9-7",
       "source": "copy1",
       "target": "deform1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-be0f556c-d",
+      "id": "edge-2592ef0f-c",
       "source": "deform1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-605fd569-b",
+      "id": "edge-ae86c230-2",
       "source": "palette1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "palette"
     },
     {
-      "id": "edge-80d48060-c",
+      "id": "edge-b4967cf7-1",
       "source": "radial1",
       "target": "deform1",
       "sourceHandle": "out",
       "targetHandle": "mask"
     },
     {
-      "id": "edge-4b7dd7ad-0",
+      "id": "edge-be162a0e-c",
       "source": "radial1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "field"
     },
     {
-      "id": "edge-bed03399-2",
+      "id": "edge-ab928901-1",
       "source": "optical1",
       "target": "output1",
       "sourceHandle": "out",

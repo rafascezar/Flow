@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {uniformDriverValues} from '../src/driver-budget.js';
+test('uniform drivers evaluate once with current time and preserve zero values',()=>{let calls=0;const values=[c=>{calls++;return c.time;},()=>{calls++;return 0;}];assert.deepEqual(uniformDriverValues({effects:[]},values,{time:3}),[3,0]);assert.equal(calls,2);assert.deepEqual(uniformDriverValues({},values,{time:4}),[4,0]);});
+test('field, parameter and masked effect/material inputs keep per-cell sampling',()=>{const layers=[{bindings:{glow:{}}},{field:{}},{material:{bindings:{ior:{}}}},{material:{mask:{}}},{effects:[{mask:{}}]},{effects:[{time:{}}]},{effects:[{bindings:{amount:{}}}]}];for(const layer of layers)assert.equal(uniformDriverValues(layer,[()=>{throw new Error('Sampled too early');}],{}),null);});

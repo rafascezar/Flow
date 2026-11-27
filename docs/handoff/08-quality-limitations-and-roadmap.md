@@ -83,3 +83,44 @@ These are engineering recommendations, not promised features or approved new sco
 | Imported graph loses fields | Schema/migration cleaning; unknown properties are not preserved automatically |
 
 The `perf` query flag enables local counters/timing. Record the selected backend, viewport/export size, graph, device and browser alongside timings; a single number without those conditions is not a useful performance guarantee.
+
+## Graph evaluation benchmark
+
+From the repository root, run `node scripts/benchmark-evaluator.mjs`. To compare
+with a baseline checkout, pass its path as the first argument. Both runs use the
+same example graphs from the current checkout. The benchmark advances time for
+playback and changes the Shapes X coordinate at a fixed time for editing.
+
+The evaluator now reuses parameter defaults and field definitions and constructs
+signal samplers only when a node needs recomputing. On Node 24.22.1, median
+batch time in microseconds per evaluation changed from 56 to 20 for Glass
+playback and from 31 to 12 for Fluid playback. Shared Noise editing held at
+roughly 775 microseconds. These figures cover graph evaluation and the edit
+harness. Canvas drawing, GPU execution and Fluid simulation are outside the
+benchmark. Browser verification was blocked by a managed preview relay timeout.
+
+## Startup, cloud storage and Fluid follow-up
+
+The Home catalog loads without the preset graph builder. Selecting a starting
+point loads that builder and its vector paths on demand. Image and animation
+export code loads when the export dialog opens, and editable JSON export stays
+available if the module fails to load. An in-memory Vite build measured about
+10% less initial gzipped JavaScript. Browser startup and first-use latency
+remain unmeasured.
+
+Cloud sync keeps the local edit timestamp in memory if browser storage rejects
+a read or write. The denied-read regression is covered in Node. Browser quota
+exhaustion and offline reopen still need an integration check.
+
+A Node harness using the bundled Fluid example advanced from 4.5 seconds by one
+fixed step. With no edit it took one solver step and one preview call. After
+changing a disconnected Shapes radius, it reset and replayed 271 steps across
+46 preview calls, matching the replay cost of a viscosity edit. The harness
+stubbed rasterization and the solver, so these are scheduler counts. The
+managed preview relay was unavailable for browser latency measurement.
+
+The replay signature now considers only nodes reachable from the preview target
+at the root graph. A disconnected root node edit followed by a one-frame seek
+reuses the existing simulation and advances one step. A viscosity change still
+restarts replay. The regression test exercises the production scheduler with a
+stubbed solver. Dependencies within reachable groups are handled conservatively.

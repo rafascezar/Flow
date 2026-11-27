@@ -1,0 +1,6 @@
+import React,{useEffect,useRef} from 'react';
+import {textLayout,fontStyle,normalizeText} from './text.js';
+export default function TextOverlay({node,size,scale,offset,onChange,onFinish}){const input=useRef(),p=node.data.params,layout=textLayout(p),z=scale*p.scale,w=Math.max(layout.width,p.size*1.5),h=Math.max(layout.height,layout.lineHeight),x=offset.x+p.x*scale,y=offset.y+p.y*scale;
+ useEffect(()=>{input.current?.focus();input.current?.select();},[node.id]);
+ return <div className="canvas-text-editor" style={{left:x,top:y,width:Math.max(100,w*z),transform:`translate(-50%,-50%) rotate(${p.rotation}deg)`}} onPointerDown={e=>e.stopPropagation()} onDoubleClick={e=>e.stopPropagation()}><textarea ref={input} aria-label="Edit text on canvas" value={p.text} maxLength={256} spellCheck={false} style={{...fontStyle(p),fontSize:p.size*z,lineHeight:p.lineHeight,letterSpacing:(p.tracking||0)/1000*p.size*z,textAlign:p.align==='centre'?'center':p.align,minHeight:Math.max(45,h*z)}} onChange={e=>onChange({text:normalizeText(e.target.value)})} onKeyDown={e=>{e.stopPropagation();if(e.key==='Escape'||((e.ctrlKey||e.metaKey)&&e.key==='Enter')){e.preventDefault();onFinish();}}}/><button className="canvas-text-done" onClick={onFinish}>Done <kbd>Esc</kbd></button></div>;
+}

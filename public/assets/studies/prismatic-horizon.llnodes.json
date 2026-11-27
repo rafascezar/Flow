@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "name": "Prismatic horizon",
+  "nodes": [
+    {
+      "id": "blue-colour",
+      "type": "effect",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "colour",
+        "label": "Blue · ice light",
+        "bypassed": false,
+        "params": {
+          "colour": "#ffffff",
+          "opacity": 1,
+          "mode": "linear",
+          "stops": [
+            {
+              "colour": "#c7efff",
+              "position": 0
+            },
+            {
+              "colour": "#75b4ff",
+              "position": 0.06
+            },
+            {
+              "colour": "#1355ee",
+              "position": 0.28
+            },
+            {
+              "colour": "#10245a",
+              "position": 0.75
+            },
+            {
+              "colour": "#050619",
+              "position": 1
+            }
+          ],
+          "angle": 0,
+          "offset": 0,
+          "repeat": "clamp",
+          "interpolation": "smooth",
+          "projection": "canvas",
+          "gradientScale": 1.85,
+          "gradientSmooth": 0.65,
+          "colourDrift": 0
+        }
+      }
+    },
+    {
+      "id": "blue-fan",
+      "type": "effect",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "data": {
+        "kind": "lightFan",
+        "label": "Blue fan · up / down",
+        "bypassed": false,
+        "params": {
+          "x": 0,
+          "y": 53,
+          "spread": 85,
+          "reach": 160,
+          "intensity": 1.05,
+          "reflection": 0.72,
+          "speed": 0.07,
+          "horizonSpeed": 0.11,
+          "background": "#01030e"
+        }
+      }
+    },
+    {
+      "id": "rose-colour",
+      "type": "effect",
+      "position": {
+        "x": 0,
+        "y": 300
+      },
+      "data": {
+        "kind": "colour",
+        "label": "Rose · amber light",
+        "bypassed": false,
+        "params": {
+          "colour": "#ffffff",
+          "opacity": 1,
+          "mode": "linear",
+          "stops": [
+            {
+              "colour": "#fff2db",
+              "position": 0
+            },
+            {
+              "colour": "#ffce92",
+              "position": 0.09
+            },
+            {
+              "colour": "#f68cca",
+              "position": 0.25
+            },
+            {
+              "colour": "#bf51c9",
+              "position": 0.6
+            },
+            {
+              "colour": "#684b9c",
+              "position": 0.86
+            },
+            {
+              "colour": "#080617",
+              "position": 1
+            }
+          ],
+          "angle": 0,
+          "offset": 0,
+          "repeat": "clamp",
+          "interpolation": "smooth",
+          "projection": "canvas",
+          "gradientScale": 1.85,
+          "gradientSmooth": 0.65,
+          "colourDrift": 0
+        }
+      }
+    },
+    {
+      "id": "rose-fan",
+      "type": "effect",
+      "position": {
+        "x": 650,
+        "y": 0
+      },
+      "data": {
+        "kind": "lightFan",
+        "label": "Rose fan · up / down",
+        "bypassed": false,
+        "params": {
+          "x": 44,
+          "y": 53,
+          "spread": 55,
+          "reach": 190,
+          "intensity": 1.2,
+          "reflection": 0.63,
+          "speed": 0.065,
+          "horizonSpeed": 0.11,
+          "background": "#01030e"
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "effect",
+      "position": {
+        "x": 980,
+        "y": 0
+      },
+      "data": {
+        "kind": "output",
+        "label": "Output",
+        "bypassed": false,
+        "params": {}
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-8ae86b10-1",
+      "source": "blue-colour",
+      "target": "blue-fan",
+      "sourceHandle": "out",
+      "targetHandle": "palette"
+    },
+    {
+      "id": "edge-3802d5a5-8",
+      "source": "rose-colour",
+      "target": "rose-fan",
+      "sourceHandle": "out",
+      "targetHandle": "palette"
+    },
+    {
+      "id": "edge-3b925d4c-1",
+      "source": "blue-fan",
+      "target": "rose-fan",
+      "sourceHandle": "out",
+      "targetHandle": "background"
+    },
+    {
+      "id": "edge-fd855867-e",
+      "source": "rose-fan",
+      "target": "output",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    }
+  ],
+  "duration": 12,
+  "preview": "output"
+}

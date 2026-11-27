@@ -33,10 +33,13 @@ export function signalFunction(value){
  const a=inputs.a?signalFunction(inputs.a):c=>get('a',c),b=inputs.b?signalFunction(inputs.b):c=>get('b',c),source=signalFunction(inputs.value),time=inputs.time?signalFunction(inputs.time):c=>c.time||0;
  let fn;
  if(value.op==='lfo')fn=c=>{const phase=time(c)*get('frequency',c)+get('phase',c)/360,f=phase-Math.floor(phase),v=p.wave==='triangle'?1-4*Math.abs(f-.5):p.wave==='pulse'?Math.sin(f*Math.PI)**6:Math.sin(phase*Math.PI*2);return get('offset',c)+v*get('amplitude',c);};
+ // Scale spatial frequency around the artboard centre. Constant phase anchors
+ // preserve the previous appearance at the generators' default frequencies.
+ else if(value.op==='wave')fn=c=>{const domain=p.domain,angle=get('angle',c)*Math.PI/180,position=c.position||ROOT_CONTEXT.position,coordinate=domain==='spatial'?((position[0]-960)*Math.cos(angle)+(position[1]-540)*Math.sin(angle))*.006*Math.SQRT2/(Math.PI*2):domain==='path'?(c.u||0):domain==='copy'?(c.index||0):0,phase=coordinate*get('frequency',c)+(domain==='spatial'?(960*Math.cos(angle)+540*Math.sin(angle))*.006*Math.SQRT2/(Math.PI*2)*2.2:0)+time(c)*get('speed',c)+get('phase',c)/360,f=phase-Math.floor(phase),v=p.wave==='triangle'?1-4*Math.abs(f-.5):p.wave==='square'?(f<.5?1:-1):p.wave==='sawtooth'?2*f-1:Math.sin(phase*Math.PI*2);return mix(get('min',c),get('max',c),(v+1)/2);};
  else if(value.op==='time')fn=c=>(c.time||0)*get('speed',c)+get('offset',c);
  else if(value.op==='noise')fn=c=>{
   const frequency=get('frequency',c),domain=p.domain;let x=0,y=0;
-  if(domain==='spatial'){x=((c.position?.[0]??960)+get('x',c))/400*frequency;y=((c.position?.[1]??540)+get('y',c))/400*frequency;}
+  if(domain==='spatial'){x=((c.position?.[0]??960)-960+get('x',c))/400*frequency+960/400*1.8;y=((c.position?.[1]??540)-540+get('y',c))/400*frequency+540/400*1.8;}
   if(domain==='path'){const angle=(c.u||0)*Math.PI*2;x=Math.cos(angle)*frequency;y=Math.sin(angle)*frequency+(c.index||0)*.73;}
   if(domain==='copy')x=(c.index||0)*frequency*.73;
   const z=time(c)*get('speed',c),seed=Math.round(get('seed',c)),octaves=Math.round(get('octaves',c));let sum=0,total=0,amplitude=1;

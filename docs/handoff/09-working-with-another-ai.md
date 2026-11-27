@@ -1,8 +1,17 @@
 # Continuing with another developer or AI provider
 
+## Start in any coding tool
+
+1. Clone the [Flow source repository](https://github.com/rafascezar/liquid-light-nodes-lab) and open the checkout as the workspace. Use a branch for code changes.
+2. Ask the tool to read `AGENTS.md`, `HANDOFF.md` and this guide. Point it to the relevant [architecture](02-architecture.md), [node reference](../reference/nodes.md) and tests.
+3. Run `npm ci`, then `npm test`. Use `npm run dev` for local editing and import a bundled graph from [examples](../../examples/README.md). Use `npm run build` to verify a release candidate and follow the [versioning contract](11-releases-and-versioning.md).
+4. Keep a reproducible example, the checks you ran and any remaining limits with the change. Use local project data unless you are intentionally testing the authenticated cloud workflow.
+
+For the contour tools in this snapshot, start with `src/path-contour.js`, `src/edge-emitter.js`, `src/evaluator.js` and `src/node-schema.js`. The **Edge Emitter**, **Merge Shapes** and **Follow Contour** regression tests show how to wire and evaluate these nodes.
+
 ## Material to supply
 
-Give the next collaborator the handoff ZIP or private Git repository. Start with `HANDOFF.md`, this file, architecture and the code relevant to the requested change. The complete node registry is available as JSON/Markdown. Example graphs provide reproducible creative intent without needing the original chat. Personal data is separate so it can be withheld when only engine/UI work is required.
+Give the next collaborator the GitHub checkout or a handoff ZIP. Start with `HANDOFF.md`, this file, architecture and the code relevant to the requested change. The complete node registry is available as JSON/Markdown. Example graphs provide reproducible creative intent without needing the original chat. Personal data is separate so it can be withheld when only engine/UI work is required.
 
 The editor does not call an AI model at runtime. Changing coding assistants requires no model-provider migration inside the app. Hosting identity/storage portability is a separate task documented in the migration guide.
 

@@ -3645,3 +3645,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Bundled typography
+
+Flow Sans, Flow Serif and Flow Mono are renamed Latin-subset derivatives of Liberation Fonts 2, with matching vector glyph data. Copyright 2012 Red Hat, Inc.; digitized data copyright 2010 Google Corporation. Licensed under SIL Open Font License 1.1. Full licence and attribution: public/assets/fonts/LICENSE.txt. Regenerate with scripts/build-font-outlines.py using fontTools and Liberation 2 source fonts.

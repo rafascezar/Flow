@@ -1,3 +1,5 @@
+import {paintLightFan} from './light-fan.js';
+import {sampleColour,sampleColourOpacity} from './colour.js';
 import {RenderSession} from './gpu-renderer.js';
 import {W,H,fieldAt,REGISTRY,clamp} from './model.js';
 import {sampleSignal,signalFunction,shapeContext,signalDomain,signalUses,pathCoordinates} from './signals.js';
@@ -79,7 +81,12 @@ function proceduralSurface(ctx,layer,s,time,preview,textures){
  ctx.globalAlpha=opacity*.58;paintGeometry(ctx,shape,layer.palette.colors[0],.54);
  ctx.globalCompositeOperation='screen';ctx.globalAlpha=opacity*.8;paintGeometry(ctx,shape,colorPattern(ctx,textures.rim.surface),.065);ctx.globalCompositeOperation='source-over';
 }
-function paintShapes(ctx,shapes,time){const groups=new Map();for(const original of shapes){const shape=variableWidth(original,time);if(shape.points.length<2)continue;if(!shape.fill){ctx.globalAlpha=shape.opacity;paintGeometry(ctx,shape,'#edf2fc');continue;}const key=(shape.objectInstance||shape.instance||'source')+':'+shape.opacity+':'+shape.fillRule;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(shape);}for(const group of groups.values()){ctx.globalAlpha=group[0].opacity;ctx.fillStyle='#edf2fc';ctx.beginPath();for(const s of group){ctx.moveTo(...s.points[0]);for(const p of s.points.slice(1))ctx.lineTo(...p);if(s.closed)ctx.closePath();}ctx.fill(group.some(s=>s.fillRule==='evenodd')?'evenodd':'nonzero');}}
+function geometryPaint(ctx,shape,time){
+ const colour=shape.colour;if(!colour)return '#edf2fc';if(colour.mode==='solid'&&!colour.mapping)return colour.stops[0].colour;
+ const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(96,54):document.createElement('canvas');canvas.width=96;canvas.height=54;const c=canvas.getContext('2d'),data=c.createImageData(96,54),context=shapeContext(shape,time);
+ for(let y=0;y<54;y++)for(let x=0;x<96;x++){context.position=[x/95*W,y/53*H];const rgb=sampleColour(colour,context),k=(y*96+x)*4;for(let i=0;i<3;i++)data.data[k+i]=rgb[i];data.data[k+3]=Math.round(sampleColourOpacity(colour,context)*255);}c.putImageData(data,0,0);const pattern=ctx.createPattern(canvas,'no-repeat');pattern.setTransform(new DOMMatrix().scale(W/96,H/54));return pattern;
+}
+function paintShapes(ctx,shapes,time){const groups=new Map();for(const original of shapes){const shape=variableWidth(original,time);if(shape.points.length<2)continue;if(!shape.fill){ctx.globalAlpha=shape.opacity;ctx.globalAlpha*=shape.colour?.opacity??1;paintGeometry(ctx,shape,geometryPaint(ctx,shape,time));continue;}const key=(shape.objectInstance||shape.instance||'source')+':'+shape.opacity+':'+shape.fillRule;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(shape);}for(const group of groups.values()){ctx.globalAlpha=group[0].opacity;ctx.globalAlpha*=group[0].colour?.opacity??1;ctx.fillStyle=geometryPaint(ctx,group[0],time);ctx.beginPath();for(const s of group){ctx.moveTo(...s.points[0]);for(const p of s.points.slice(1))ctx.lineTo(...p);if(s.closed)ctx.closePath();}ctx.fill(group.some(s=>s.fillRule==='evenodd')?'evenodd':'nonzero');}}
 const renderSessions=new WeakMap(),versions=new WeakMap(),bitmapImages=new Map();let imageVersion=0;
 export function imageAsset(src){if(!src)return null;let item=bitmapImages.get(src);if(!item){const image=new Image();item={image,ready:false,error:null};item.promise=new Promise(resolve=>{image.onload=()=>{item.ready=true;imageVersion++;resolve();};image.onerror=()=>{item.error='Could not decode this image.';imageVersion++;resolve();};});image.src=src;bitmapImages.set(src,item);if(bitmapImages.size>40)bitmapImages.delete(bitmapImages.keys().next().value);}return item;}
 export async function prepareAssets(value){const assets=[];const walk=v=>{for(const layer of v?.layers||[]){if(layer.kind==='bitmap'){const image=imageAsset(layer.image);if(image)assets.push(image.promise);}walk(layer.backgroundImage);}};walk(value);await Promise.all(assets);}
@@ -88,6 +95,16 @@ export function renderingPending(ctx){return !!renderSessions.get(ctx)?.needsWor
 export function renderingStatus(ctx){return renderSessions.get(ctx)?.status();}
 export function disposeRenderer(ctx){renderSessions.get(ctx)?.dispose();renderSessions.delete(ctx);}
 function backgroundSurface(ctx,preview=false){const m=ctx.getTransform(),canvas=document.createElement('canvas');canvas.width=Math.max(32,Math.min(preview?480:1920,Math.round(W*Math.abs(m.a))));canvas.height=Math.round(canvas.width*H/W);canvas.getContext('2d').drawImage(ctx.canvas,m.e,m.f,W*m.a,H*m.d,0,0,canvas.width,canvas.height);return canvas;}
+// Startup geometry pass: no engine, SDF, driver atlas, or simulation work.
+export function renderDraft(ctx,value,time=0){
+ if(!value)return;
+ if(value.type!=='image'){renderArt(ctx,value,time,{preview:true});return;}
+ ctx.save();try{
+ ctx.fillStyle=value.background||'#070b22';ctx.fillRect(0,0,W,H);
+ const walk=v=>{for(const layer of v?.layers||[]){if(layer.backgroundImage)walk(layer.backgroundImage);ctx.save();ctx.globalAlpha=layer.opacity??1;ctx.strokeStyle=layer.palette?.colors?.[1]||'#b9c5ef';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2;paintShapes(ctx,(layer.shapes||[]).map(shape=>({...shape,width:2,opacity:(shape.opacity??1)*(layer.opacity??1),colour:{mode:'solid',stops:[{colour:layer.palette?.colors?.[1]||'#b9c5ef'}],opacity:1}})),time);ctx.restore();}};
+ walk(value);
+ }finally{ctx.restore();}
+}
 export function renderArt(ctx,value,time=0,{transparent=false,preview=false,offline=false,session,warmup=false,nested=false}={}){
  versions.set(ctx,imageVersion);if(!nested){const ids=new Set(),walk=value=>{for(const l of value?.layers||[]){ids.add(l.id);walk(l.backgroundImage);}};walk(value);(session||renderSessions.get(ctx))?.prune(ids);}
  ctx.save();try{ctx.lineCap='round';ctx.lineJoin='round';
@@ -97,8 +114,9 @@ export function renderArt(ctx,value,time=0,{transparent=false,preview=false,offl
   if(!transparent){ctx.fillStyle=value.background||'#070b22';ctx.fillRect(0,0,W,H);}
   for(const layer of value.layers){
    if(layer.backgroundImage)renderArt(ctx,layer.backgroundImage,time,{transparent:true,preview,offline,session,warmup,nested:true});
+   if(layer.kind==='lightFan'){const lookup=Array.from({length:256},(_,i)=>sampleColour({...layer.palette,mode:'linear',angle:0,mapping:null,offset:0,offsetSource:null},{position:[i/255*W,H/2],time}));paintLightFan(ctx,layer,time,lookup,{preview});continue;}
    if(layer.kind==='bitmap'){const item=imageAsset(layer.image);if(item?.ready){const p=layer.params,h=p.width/(layer.aspect||1);ctx.save();ctx.globalAlpha=(p.opacity??1)*(layer.opacity??1);ctx.drawImage(item.image,p.x-p.width/2,p.y-h/2,p.width,h);ctx.restore();}continue;}
-   if(layer.shapes?.some(s=>s.fillRule==='evenodd')||layer.kind==='fluid'||layer.material||(layer.effects||[]).length||layer.params.renderer==='gpu'){(session||sessionFor(ctx)).draw(ctx,layer,time,{preview,offline,backgroundCanvas:warmup?null:backgroundSurface(ctx,preview),maxSteps:warmup?6:undefined,skipRender:warmup});continue;}
+   if(layer.palette?.modern||layer.shapes?.some(s=>s.fillRule==='evenodd')||layer.kind==='fluid'||layer.material||(layer.effects||[]).length||layer.params.renderer==='gpu'){(session||sessionFor(ctx)).draw(ctx,layer,time,{preview,offline,backgroundCanvas:warmup?null:backgroundSurface(ctx,preview),maxSteps:warmup?6:undefined,skipRender:warmup});continue;}
    const p=layer.params,gradient=lightGradient(ctx,layer.palette.colors,layer.palette.offset+time*p.speed),perInstance=needsPath(layer)||[layer.palette.mapping,layer.palette.offsetSource,...Object.values(layer.bindings||{})].some(v=>signalUses(v,'copy'));let textures;
    for(const original of [...layer.shapes].reverse()){
     if(original.points.length<2)continue;
@@ -121,7 +139,7 @@ export function renderArt(ctx,value,time=0,{transparent=false,preview=false,offl
   const temp=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(160,90):document.createElement('canvas');temp.width=160;temp.height=90;const c=temp.getContext('2d'),img=c.createImageData(160,90);
   for(let y=0;y<90;y++)for(let x=0;x<160;x++){const a=Math.round(fieldAt(value,[x/160*W,y/90*H]).weight*255),k=(y*160+x)*4;img.data[k]=a*.78;img.data[k+1]=a*.94;img.data[k+2]=a;img.data[k+3]=255;}c.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(temp,0,0,W,H);
  }else if(value.type==='palette'){
-  ctx.fillStyle=lightGradient(ctx,value.colors,value.offset);ctx.fillRect(0,0,W,H);
+  if(value.modern){const gradient=ctx.createLinearGradient(0,0,W,0);for(let i=0;i<=64;i++){const rgb=sampleColour(value,{position:[i/64*W,H/2],time});gradient.addColorStop(i/64,`rgba(${rgb.join(',')},${sampleColourOpacity(value,{position:[i/64*W,H/2],time})})`);}ctx.fillStyle=gradient;}else ctx.fillStyle=lightGradient(ctx,value.colors,value.offset);ctx.globalAlpha=value.opacity??1;ctx.fillRect(0,0,W,H);
  }else if(value.type==='signal'){
   const domain=signalDomain(value);
   if(domain==='spatial'){

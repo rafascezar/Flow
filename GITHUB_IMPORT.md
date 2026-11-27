@@ -1,7 +1,7 @@
-# GitHub handoff import
+# GitHub source provenance
 
-This private repository contains the complete tracked source and documentation imported from source commit `3b931f37d1abb4d6eeec256182baa14aaadf5d86`. Read HANDOFF.md first.
+On 27 November 2026 this repository was refreshed from the latest live Sites source, **Flow 2.65**, at `ed54ba611d39f9d9323f0b5d0338fdd1911503c1` on Sites `main`. GitHub's history includes the original source import at `f1fced4` and the subsequent editor-startup change at `d9e5da2`. This update imports the deployed source tree and adds revised continuation instructions on top of GitHub's existing history.
 
-The import was performed through the GitHub integration, so the repository begins with a snapshot commit. The original nine source commits, including the published application baseline, are preserved in the Git bundle inside the downloadable handoff archive. That archive also contains separate personal data exports and verification logs. The documentation statements about preparing a GitHub repository describe the earlier archive snapshot; this file records the repository subsequently created by the owner.
+Start with [HANDOFF.md](HANDOFF.md) and the [provider-neutral continuation brief](docs/handoff/09-working-with-another-ai.md). The package lock and generated node reference are tracked. GitHub contains code and bundled sample graphs. Personal studies, cloud backups, credentials and browser state are stored separately.
 
-GitHub is a source handoff and does not automatically replace the existing Site deployment or its cloud authentication/storage. Keep future source updates intentional between the repositories. No credentials or personal study exports are committed as regular source files.
+The [live Site](https://liquid-light-nodes-lab.orafacezar.chatgpt.site/) remains owner-only. A GitHub push does not publish to Sites or migrate its authentication and R2 storage.

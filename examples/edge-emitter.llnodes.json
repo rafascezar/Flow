@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "name": "Edge Emitter · contour trails",
+  "nodes": [
+    {
+      "id": "shapes1",
+      "type": "effect",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "shapes",
+        "label": "Shapes",
+        "bypassed": false,
+        "params": {
+          "shape": "rectangle",
+          "radius": 320,
+          "ellipseRatio": 1,
+          "width": 650,
+          "height": 380,
+          "corner": 95,
+          "individualCorners": false,
+          "cornerTL": 80,
+          "cornerTR": 80,
+          "cornerBR": 80,
+          "cornerBL": 80,
+          "sides": 6,
+          "roundness": 0,
+          "starPoints": 5,
+          "outerDiameter": 680,
+          "innerDiameter": 320,
+          "outerRoundness": 0,
+          "innerRoundness": 0,
+          "x": 960,
+          "y": 540,
+          "rotation": 0,
+          "fillMode": "outline",
+          "strokeWidth": 8,
+          "startAngle": 0,
+          "endAngle": 360,
+          "closure": "open",
+          "divisions": 8,
+          "detail": 256,
+          "individualRadii": false,
+          "reverse": false,
+          "fillColour": "#ffffff",
+          "fillOpacity": 1,
+          "fillPaintMode": "solid",
+          "fillStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "fillAngle": 0,
+          "fillOffset": 0,
+          "fillRepeat": "clamp",
+          "fillInterpolation": "linear",
+          "fillProjection": "canvas",
+          "fillGradientScale": 1.85,
+          "fillGradientSmooth": 0.65,
+          "fillColourDrift": 0,
+          "strokeColour": "#ffffff",
+          "strokeOpacity": 1,
+          "strokePaintMode": "solid",
+          "strokeStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "strokeAngle": 0,
+          "strokeOffset": 0,
+          "strokeRepeat": "clamp",
+          "strokeInterpolation": "linear",
+          "strokeProjection": "canvas",
+          "strokeGradientScale": 1.85,
+          "strokeGradientSmooth": 0.65,
+          "strokeColourDrift": 0,
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "palette1",
+      "type": "effect",
+      "position": {
+        "x": 0,
+        "y": 330
+      },
+      "data": {
+        "kind": "palette",
+        "label": "Gradient",
+        "bypassed": false,
+        "params": {
+          "a": "#071678",
+          "b": "#147aff",
+          "c": "#cbf8ff",
+          "offset": 0,
+          "stops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "angle": 45,
+          "interpolation": "linear",
+          "repeat": "clamp",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "output1",
+      "type": "effect",
+      "position": {
+        "x": 740,
+        "y": 30
+      },
+      "data": {
+        "kind": "output",
+        "label": "Output",
+        "bypassed": false,
+        "params": {}
+      }
+    },
+    {
+      "id": "emitter1",
+      "type": "effect",
+      "position": {
+        "x": 245,
+        "y": 0
+      },
+      "data": {
+        "kind": "edgeEmitter",
+        "label": "Edge Emitter",
+        "bypassed": false,
+        "params": {
+          "mode": "both",
+          "count": 24,
+          "lifetime": 2.4,
+          "stick": 42,
+          "direction": 22,
+          "followSpeed": 260,
+          "launchSpeed": 360,
+          "trailLength": 0.65,
+          "width": 5,
+          "seed": 7,
+          "canvasX": 0,
+          "canvasY": 0,
+          "canvasScale": 1,
+          "canvasRotation": 0
+        }
+      }
+    },
+    {
+      "id": "optical1",
+      "type": "effect",
+      "position": {
+        "x": 470,
+        "y": 0
+      },
+      "data": {
+        "kind": "optical",
+        "label": "Contour Light",
+        "bypassed": false,
+        "params": {
+          "glow": 21,
+          "strength": 0.65,
+          "body": 0.7,
+          "rim": 0.85,
+          "stretch": 30,
+          "speed": 0.035,
+          "background": "#070b22",
+          "renderer": "canvas",
+          "localColour": "#ffffff",
+          "localOpacity": 1,
+          "legacyPalette": false,
+          "colourSource": "inherit"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-827f181f-8",
+      "source": "shapes1",
+      "target": "emitter1",
+      "sourceHandle": "out",
+      "targetHandle": "shape"
+    },
+    {
+      "id": "edge-07b0df23-6",
+      "source": "emitter1",
+      "target": "optical1",
+      "sourceHandle": "out",
+      "targetHandle": "shape"
+    },
+    {
+      "id": "edge-3b8807ca-7",
+      "source": "palette1",
+      "target": "optical1",
+      "sourceHandle": "out",
+      "targetHandle": "palette"
+    },
+    {
+      "id": "edge-093247b7-8",
+      "source": "optical1",
+      "target": "output1",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    }
+  ],
+  "duration": 6,
+  "preview": "output1"
+}

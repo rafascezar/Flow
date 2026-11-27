@@ -1,5 +1,7 @@
 # Persistence, identity and API contract
 
+Project-era additions and migration are documented in [independent projects](13-projects.md). The single-workspace description below is the original baseline; projects now have separate IndexedDB/R2 records, snapshots carry a project ID, and list routes support pagination.
+
 ## Storage inventory
 
 | Location | Key/object | Data |

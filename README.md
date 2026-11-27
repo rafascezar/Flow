@@ -1,12 +1,17 @@
-# Liquid Light · Nodes Lab
+# Flow
 
-A procedural vector, field and light editor. This Site is independent of the original Liquid Light Studio.
+A procedural vector, field and light editor, previously called Liquid Light · Nodes Lab. This Site is independent of the original Liquid Light Studio.
+
+The app version starts at **2.0**. A successful build of changed source automatically advances it to **2.01**, **2.02**, **2.03**, and so on; rebuilding the same source keeps its number. The header and browser title share this version. See [release versioning](docs/handoff/11-releases-and-versioning.md).
 
 **Taking over or moving the project? Start with [HANDOFF.md](HANDOFF.md).** It links the architecture, complete generated node/parameter reference, storage/API contracts, deployment/migration guide, known limitations, provider-neutral AI brief and backup/restore instructions. Native sample graphs are in `examples/`. The package utility creates a portable source/history/data handoff without repository credentials.
 
 ## Run and verify
 
-The editor opens paused. Loading a saved/imported/example study also pauses playback; use Play or Space to start animation.
+Use Node 22.12 or newer and install the locked dependencies with `npm ci`. This GitHub snapshot is based on the deployed **Flow 2.65**. See [import provenance](GITHUB_IMPORT.md).
+
+
+The editor and saved or imported projects open paused. Use Play or Space to start animation. Some Starting Points begin playing when created.
 
 - `npm run dev` — Vite editor. Cloud APIs require the published Site’s authenticated identity; preview keeps local copies.
 - `npm test` — graph, primitives, groups, fields, fluid determinism, workspace and cloud authorization/revision tests.

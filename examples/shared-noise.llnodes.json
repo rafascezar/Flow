@@ -44,6 +44,48 @@
           "detail": 256,
           "individualRadii": false,
           "reverse": false,
+          "fillColour": "#ffffff",
+          "fillOpacity": 1,
+          "fillPaintMode": "solid",
+          "fillStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "fillAngle": 0,
+          "fillOffset": 0,
+          "fillRepeat": "clamp",
+          "fillInterpolation": "linear",
+          "fillProjection": "canvas",
+          "fillGradientScale": 1.85,
+          "fillGradientSmooth": 0.65,
+          "fillColourDrift": 0,
+          "strokeColour": "#ffffff",
+          "strokeOpacity": 1,
+          "strokePaintMode": "solid",
+          "strokeStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "strokeAngle": 0,
+          "strokeOffset": 0,
+          "strokeRepeat": "clamp",
+          "strokeInterpolation": "linear",
+          "strokeProjection": "canvas",
+          "strokeGradientScale": 1.85,
+          "strokeGradientSmooth": 0.65,
+          "strokeColourDrift": 0,
           "scale": 1
         }
       }
@@ -61,6 +103,28 @@
         "bypassed": false,
         "params": {
           "width": 36,
+          "overrideColour": false,
+          "strokeColour": "#ffffff",
+          "strokeOpacity": 1,
+          "strokePaintMode": "solid",
+          "strokeStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "strokeAngle": 0,
+          "strokeOffset": 0,
+          "strokeRepeat": "clamp",
+          "strokeInterpolation": "linear",
+          "strokeProjection": "canvas",
+          "strokeGradientScale": 1.85,
+          "strokeGradientSmooth": 0.65,
+          "strokeColourDrift": 0,
           "canvasX": 0,
           "canvasY": 0,
           "canvasScale": 1,
@@ -124,7 +188,7 @@
       },
       "data": {
         "kind": "optical",
-        "label": "Optical",
+        "label": "Contour Light",
         "bypassed": false,
         "params": {
           "glow": 65,
@@ -134,7 +198,11 @@
           "stretch": 0,
           "speed": 0,
           "background": "#070b22",
-          "renderer": "canvas"
+          "renderer": "canvas",
+          "localColour": "#ffffff",
+          "localOpacity": 1,
+          "legacyPalette": false,
+          "colourSource": "inherit"
         }
       }
     },
@@ -212,7 +280,21 @@
           "a": "#071678",
           "b": "#147aff",
           "c": "#cbf8ff",
-          "offset": 0
+          "offset": 0,
+          "stops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "angle": 45,
+          "interpolation": "linear",
+          "repeat": "clamp",
+          "opacity": 1
         }
       }
     },
@@ -242,77 +324,77 @@
   ],
   "edges": [
     {
-      "id": "edge-dc96a3fd-f",
+      "id": "edge-8c61ee54-3",
       "source": "circle1",
       "target": "outline1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-52b4ac27-7",
+      "id": "edge-88ef5a21-8",
       "source": "outline1",
       "target": "copy1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-bdb0d4bf-d",
+      "id": "edge-6377dda0-e",
       "source": "copy1",
       "target": "displace1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-cb002a4c-3",
+      "id": "edge-b81ed510-e",
       "source": "displace1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-13f32a6a-a",
+      "id": "edge-5f1ecfbe-5",
       "source": "optical1",
       "target": "output1",
       "sourceHandle": "out",
       "targetHandle": "image"
     },
     {
-      "id": "edge-c98a18a0-4",
+      "id": "edge-8ed85a9c-9",
       "source": "noise1",
       "target": "displace1",
       "sourceHandle": "out",
       "targetHandle": "value"
     },
     {
-      "id": "edge-a3a11780-a",
+      "id": "edge-084e88b5-c",
       "source": "noise1",
       "target": "remap1",
       "sourceHandle": "out",
       "targetHandle": "value"
     },
     {
-      "id": "edge-2cb0bd0a-9",
+      "id": "edge-d80d4d29-d",
       "source": "remap1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "param:strength"
     },
     {
-      "id": "edge-b5555591-6",
+      "id": "edge-620dbd96-f",
       "source": "noise1",
       "target": "palette1",
       "sourceHandle": "out",
       "targetHandle": "value"
     },
     {
-      "id": "edge-159945dc-7",
+      "id": "edge-7b9eab20-9",
       "source": "palette1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "palette"
     },
     {
-      "id": "edge-ac0d2903-b",
+      "id": "edge-b24f8e7f-9",
       "source": "radial1",
       "target": "displace1",
       "sourceHandle": "out",

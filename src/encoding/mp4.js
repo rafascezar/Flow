@@ -19,7 +19,7 @@ export function createMp4({width,height,fps,samples,description,colourSpace}){
  if(avcc.length<7||avcc[0]!==1)throw new Error('The encoder did not return an MP4 decoder configuration.');
  const scale=fps*1000,duration=samples.length*1000,offsets=samples.map((sample,index)=>Math.round(sample.timestamp*scale/1e6)-index*1000);
  const composition=runs(offsets),keys=samples.flatMap((sample,index)=>sample.type==='key'?[index+1]:[]);
- const compressor=zero(32),label=text('Liquid Light Studio');compressor[0]=label.length;compressor.set(label,1);
+ const compressor=zero(32),label=text('Flow');compressor[0]=label.length;compressor.set(label,1);
  const entry=box('avc1',zero(6),u16(1),zero(16),u16(width,height),u32(72*65536,72*65536,0),u16(1),compressor,u16(24,65535),box('avcC',avcc),colourBox(colourSpace));
  const ftyp=box('ftyp',text('isom'),u32(512),text('isomiso2avc1mp41'));
  function movie(offset){

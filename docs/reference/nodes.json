@@ -108,12 +108,25 @@
     },
     {
       "kind": "path",
-      "name": "Editable Path",
+      "name": "Pen",
       "category": "Sources",
       "hidden": false,
-      "description": "Editable vector anchors and Bézier handles. All downstream modifiers stay procedural.",
+      "description": "Draw and edit vector paths on the canvas. Click for corners, drag for curves. Downstream modifiers stay procedural.",
       "output": "shape",
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "fillColour",
+          "type": "palette",
+          "required": false,
+          "label": "Fill colour"
+        },
+        {
+          "id": "strokeColour",
+          "type": "palette",
+          "required": false,
+          "label": "Stroke colour"
+        }
+      ],
       "bypass": null,
       "params": {
         "x": {
@@ -159,6 +172,290 @@
           "type": "number",
           "sample": "uniform",
           "section": "transform"
+        },
+        "fillMode": {
+          "label": "Geometry",
+          "value": "original",
+          "options": [
+            "original",
+            "filled",
+            "outline"
+          ],
+          "type": "select"
+        },
+        "strokeWidth": {
+          "label": "Stroke width",
+          "value": 6,
+          "min": 1,
+          "max": 300,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "fillColour": {
+          "label": "Fill colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "fill"
+        },
+        "fillOpacity": {
+          "label": "Fill opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillPaintMode": {
+          "label": "Fill mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillStops": {
+          "label": "Fill colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "fill"
+        },
+        "fillAngle": {
+          "label": "Fill angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillOffset": {
+          "label": "Fill offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillRepeat": {
+          "label": "Fill repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillInterpolation": {
+          "label": "Fill interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillProjection": {
+          "label": "Fill projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillGradientScale": {
+          "label": "Fill gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillGradientSmooth": {
+          "label": "Fill gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillColourDrift": {
+          "label": "Fill colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "strokeColour": {
+          "label": "Stroke colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "stroke"
+        },
+        "strokeOpacity": {
+          "label": "Stroke opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokePaintMode": {
+          "label": "Stroke mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeStops": {
+          "label": "Stroke colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "stroke"
+        },
+        "strokeAngle": {
+          "label": "Stroke angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeOffset": {
+          "label": "Stroke offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeRepeat": {
+          "label": "Stroke repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeInterpolation": {
+          "label": "Stroke interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeProjection": {
+          "label": "Stroke projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeGradientScale": {
+          "label": "Stroke gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeGradientSmooth": {
+          "label": "Stroke gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeColourDrift": {
+          "label": "Stroke colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
         }
       }
     },
@@ -231,7 +528,20 @@
       "hidden": false,
       "description": "One procedural primitive source. Switch between Circle, Rectangle, Polygon and Star; each mode keeps its settings and uses the same downstream connections.",
       "output": "shape",
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "fillColour",
+          "type": "palette",
+          "required": false,
+          "label": "Fill colour"
+        },
+        {
+          "id": "strokeColour",
+          "type": "palette",
+          "required": false,
+          "label": "Stroke colour"
+        }
+      ],
       "bypass": null,
       "params": {
         "shape": {
@@ -610,6 +920,270 @@
           "type": "boolean",
           "advanced": true
         },
+        "fillColour": {
+          "label": "Fill colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "fill"
+        },
+        "fillOpacity": {
+          "label": "Fill opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "copy"
+        },
+        "fillPaintMode": {
+          "label": "Fill mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillStops": {
+          "label": "Fill colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "fill"
+        },
+        "fillAngle": {
+          "label": "Fill angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "fill",
+          "sample": "copy"
+        },
+        "fillOffset": {
+          "label": "Fill offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "copy"
+        },
+        "fillRepeat": {
+          "label": "Fill repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillInterpolation": {
+          "label": "Fill interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillProjection": {
+          "label": "Fill projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillGradientScale": {
+          "label": "Fill gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "copy"
+        },
+        "fillGradientSmooth": {
+          "label": "Fill gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "copy"
+        },
+        "fillColourDrift": {
+          "label": "Fill colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "copy"
+        },
+        "strokeColour": {
+          "label": "Stroke colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "stroke"
+        },
+        "strokeOpacity": {
+          "label": "Stroke opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "copy"
+        },
+        "strokePaintMode": {
+          "label": "Stroke mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeStops": {
+          "label": "Stroke colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "stroke"
+        },
+        "strokeAngle": {
+          "label": "Stroke angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "stroke",
+          "sample": "copy"
+        },
+        "strokeOffset": {
+          "label": "Stroke offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "copy"
+        },
+        "strokeRepeat": {
+          "label": "Stroke repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeInterpolation": {
+          "label": "Stroke interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeProjection": {
+          "label": "Stroke projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeGradientScale": {
+          "label": "Stroke gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "copy"
+        },
+        "strokeGradientSmooth": {
+          "label": "Stroke gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "copy"
+        },
+        "strokeColourDrift": {
+          "label": "Stroke colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "copy"
+        },
         "scale": {
           "label": "Scale",
           "value": 1,
@@ -676,6 +1250,425 @@
           "type": "number",
           "sample": "uniform",
           "section": "transform"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "name": "Text",
+      "category": "Sources",
+      "hidden": false,
+      "description": "Editable vector typography. Bundled fonts keep wording, layout and letter counters consistent across devices.",
+      "output": "shape",
+      "inputs": [
+        {
+          "id": "fillColour",
+          "type": "palette",
+          "required": false,
+          "label": "Fill colour"
+        },
+        {
+          "id": "strokeColour",
+          "type": "palette",
+          "required": false,
+          "label": "Stroke colour"
+        }
+      ],
+      "bypass": null,
+      "params": {
+        "text": {
+          "label": "Text",
+          "value": "FLOW",
+          "type": "text",
+          "maxLength": 256
+        },
+        "font": {
+          "label": "Font",
+          "value": "sans",
+          "options": [
+            "sans",
+            "serif",
+            "mono"
+          ],
+          "type": "select"
+        },
+        "style": {
+          "label": "Style",
+          "value": "regular",
+          "options": [
+            "regular",
+            "bold",
+            "italic",
+            "bolditalic"
+          ],
+          "type": "select"
+        },
+        "size": {
+          "label": "Size",
+          "value": 180,
+          "min": 8,
+          "max": 800,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "tracking": {
+          "label": "Tracking",
+          "value": 0,
+          "min": -100,
+          "max": 500,
+          "step": 1,
+          "unit": "‰",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "lineHeight": {
+          "label": "Line height",
+          "value": 1.2,
+          "min": 0.5,
+          "max": 3,
+          "step": 0.01,
+          "unit": "×",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "align": {
+          "label": "Alignment",
+          "value": "centre",
+          "options": [
+            "left",
+            "centre",
+            "right"
+          ],
+          "type": "select"
+        },
+        "fillMode": {
+          "label": "Geometry",
+          "value": "filled",
+          "options": [
+            "filled",
+            "outline"
+          ],
+          "type": "select"
+        },
+        "strokeWidth": {
+          "label": "Stroke width",
+          "value": 6,
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "x": {
+          "label": "Position X",
+          "value": 960,
+          "min": -1920,
+          "max": 3840,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "uniform",
+          "section": "transform"
+        },
+        "y": {
+          "label": "Position Y",
+          "value": 540,
+          "min": -1080,
+          "max": 2160,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "uniform",
+          "section": "transform"
+        },
+        "scale": {
+          "label": "Scale",
+          "value": 1,
+          "min": 0.05,
+          "max": 5,
+          "step": 0.01,
+          "unit": "×",
+          "type": "number",
+          "sample": "uniform",
+          "section": "transform"
+        },
+        "rotation": {
+          "label": "Rotation",
+          "value": 0,
+          "min": -360,
+          "max": 360,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "uniform",
+          "section": "transform"
+        },
+        "fillColour": {
+          "label": "Fill colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "fill"
+        },
+        "fillOpacity": {
+          "label": "Fill opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillPaintMode": {
+          "label": "Fill mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillStops": {
+          "label": "Fill colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "fill"
+        },
+        "fillAngle": {
+          "label": "Fill angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillOffset": {
+          "label": "Fill offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillRepeat": {
+          "label": "Fill repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillInterpolation": {
+          "label": "Fill interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillProjection": {
+          "label": "Fill projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "fill"
+        },
+        "fillGradientScale": {
+          "label": "Fill gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillGradientSmooth": {
+          "label": "Fill gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "fillColourDrift": {
+          "label": "Fill colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "fill",
+          "sample": "uniform"
+        },
+        "strokeColour": {
+          "label": "Stroke colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "stroke"
+        },
+        "strokeOpacity": {
+          "label": "Stroke opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokePaintMode": {
+          "label": "Stroke mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeStops": {
+          "label": "Stroke colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "stroke"
+        },
+        "strokeAngle": {
+          "label": "Stroke angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeOffset": {
+          "label": "Stroke offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeRepeat": {
+          "label": "Stroke repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeInterpolation": {
+          "label": "Stroke interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeProjection": {
+          "label": "Stroke projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeGradientScale": {
+          "label": "Stroke gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeGradientSmooth": {
+          "label": "Stroke gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
+        },
+        "strokeColourDrift": {
+          "label": "Stroke colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "uniform"
         }
       }
     },
@@ -845,9 +1838,9 @@
     },
     {
       "kind": "deform",
-      "name": "Deform",
+      "name": "Deform (legacy)",
       "category": "Shape",
-      "hidden": false,
+      "hidden": true,
       "description": "Move path points along their normals. Connect a Field to limit the effect.",
       "output": "shape",
       "inputs": [
@@ -893,50 +1886,6 @@
           "unit": "Hz",
           "type": "number",
           "sample": "point"
-        },
-        "canvasX": {
-          "label": "Translate X",
-          "value": 0,
-          "min": -1920,
-          "max": 1920,
-          "step": 1,
-          "unit": "px",
-          "type": "number",
-          "section": "transform",
-          "sample": "copy"
-        },
-        "canvasY": {
-          "label": "Translate Y",
-          "value": 0,
-          "min": -1080,
-          "max": 1080,
-          "step": 1,
-          "unit": "px",
-          "type": "number",
-          "section": "transform",
-          "sample": "copy"
-        },
-        "canvasScale": {
-          "label": "Scale",
-          "value": 1,
-          "min": 0.1,
-          "max": 4,
-          "step": 0.01,
-          "unit": "×",
-          "type": "number",
-          "section": "transform",
-          "sample": "copy"
-        },
-        "canvasRotation": {
-          "label": "Rotate",
-          "value": 0,
-          "min": -360,
-          "max": 360,
-          "step": 1,
-          "unit": "°",
-          "type": "number",
-          "section": "transform",
-          "sample": "copy"
         }
       }
     },
@@ -1043,6 +1992,396 @@
       }
     },
     {
+      "kind": "edgeEmitter",
+      "name": "Edge Emitter",
+      "category": "Shape",
+      "hidden": false,
+      "description": "Emit particles and vector trails from a path. Stick follows the contour, then Launch direction blends the tangent with the outward normal. Corner presets synchronize particles on the longest contour. Open paths use even spacing and reverse at their ends.",
+      "output": "shape",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "shape",
+          "required": true
+        }
+      ],
+      "bypass": "shape",
+      "params": {
+        "mode": {
+          "label": "Output",
+          "value": "both",
+          "options": [
+            "both",
+            "particles",
+            "trails"
+          ],
+          "type": "select"
+        },
+        "distribution": {
+          "label": "Distribution",
+          "value": "manual",
+          "options": [
+            "manual",
+            "corners",
+            "cornersAndSides"
+          ],
+          "type": "select"
+        },
+        "count": {
+          "label": "Particle count",
+          "value": 24,
+          "min": 1,
+          "max": 64,
+          "step": 1,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "lifetime": {
+          "label": "Lifetime",
+          "value": 2.4,
+          "min": 0.1,
+          "max": 10,
+          "step": 0.1,
+          "unit": "s",
+          "type": "number",
+          "sample": "copy"
+        },
+        "stick": {
+          "label": "Stick",
+          "value": 42,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "type": "number",
+          "sample": "copy"
+        },
+        "direction": {
+          "label": "Launch direction · tangent to normal",
+          "value": 22,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "type": "number",
+          "sample": "copy"
+        },
+        "followSpeed": {
+          "label": "Edge speed",
+          "value": 260,
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "unit": "px/s",
+          "type": "number",
+          "sample": "copy"
+        },
+        "launchSpeed": {
+          "label": "Launch speed",
+          "value": 360,
+          "min": 0,
+          "max": 1600,
+          "step": 1,
+          "unit": "px/s",
+          "type": "number",
+          "sample": "copy"
+        },
+        "trailLength": {
+          "label": "Trail duration",
+          "value": 0.65,
+          "min": 0.02,
+          "max": 4,
+          "step": 0.01,
+          "unit": "s",
+          "type": "number",
+          "sample": "copy"
+        },
+        "width": {
+          "label": "Stroke width",
+          "value": 5,
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "copy"
+        },
+        "seed": {
+          "label": "Seed",
+          "value": 7,
+          "min": 0,
+          "max": 65535,
+          "step": 1,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "canvasX": {
+          "label": "Translate X",
+          "value": 0,
+          "min": -1920,
+          "max": 1920,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasY": {
+          "label": "Translate Y",
+          "value": 0,
+          "min": -1080,
+          "max": 1080,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasScale": {
+          "label": "Scale",
+          "value": 1,
+          "min": 0.1,
+          "max": 4,
+          "step": 0.01,
+          "unit": "×",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasRotation": {
+          "label": "Rotate",
+          "value": 0,
+          "min": -360,
+          "max": 360,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        }
+      }
+    },
+    {
+      "kind": "followContour",
+      "name": "Follow Contour",
+      "category": "Shape",
+      "hidden": false,
+      "description": "Connect the artwork you want to repeat to Moving Shape. Connect the outline you want it to travel along to Guide Path. The anchor on the moving outline meets the guide. Each input uses its longest contour.",
+      "output": "shape",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "shape",
+          "required": true,
+          "label": "Moving Shape",
+          "description": "The geometry to copy and move."
+        },
+        {
+          "id": "guide",
+          "type": "shape",
+          "required": true,
+          "label": "Guide Path",
+          "description": "The outline the copies travel along."
+        }
+      ],
+      "bypass": "shape",
+      "params": {
+        "count": {
+          "label": "Copies",
+          "value": 8,
+          "min": 1,
+          "max": 64,
+          "step": 1,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "position": {
+          "label": "Position on guide path",
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "unit": "%",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "anchor": {
+          "label": "Anchor on moving outline",
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "unit": "%",
+          "type": "number",
+          "sample": "copy"
+        },
+        "speed": {
+          "label": "Speed along guide path",
+          "value": 12,
+          "min": -100,
+          "max": 100,
+          "step": 0.1,
+          "unit": "%/s",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "orientation": {
+          "label": "Copy orientation",
+          "value": "tangent",
+          "options": [
+            "fixed",
+            "tangent",
+            "normal"
+          ],
+          "type": "select"
+        },
+        "angle": {
+          "label": "Rotation offset",
+          "value": 0,
+          "min": -360,
+          "max": 360,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "copy"
+        },
+        "scale": {
+          "label": "Copy scale",
+          "value": 1,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "×",
+          "type": "number",
+          "sample": "copy"
+        },
+        "gap": {
+          "label": "Normal offset",
+          "value": 0,
+          "min": -1920,
+          "max": 1920,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "sample": "copy"
+        },
+        "canvasX": {
+          "label": "Translate X",
+          "value": 0,
+          "min": -1920,
+          "max": 1920,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasY": {
+          "label": "Translate Y",
+          "value": 0,
+          "min": -1080,
+          "max": 1080,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasScale": {
+          "label": "Scale",
+          "value": 1,
+          "min": 0.1,
+          "max": 4,
+          "step": 0.01,
+          "unit": "×",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasRotation": {
+          "label": "Rotate",
+          "value": 0,
+          "min": -360,
+          "max": 360,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        }
+      }
+    },
+    {
+      "kind": "mergeShapes",
+      "name": "Merge Shapes",
+      "category": "Shape",
+      "hidden": false,
+      "description": "Combine two geometry branches into one. Paths, holes and colours stay separate so both branches can share a downstream effect or renderer.",
+      "output": "shape",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "shape",
+          "required": true
+        },
+        {
+          "id": "b",
+          "type": "shape",
+          "required": false
+        }
+      ],
+      "bypass": "a",
+      "params": {
+        "canvasX": {
+          "label": "Translate X",
+          "value": 0,
+          "min": -1920,
+          "max": 1920,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasY": {
+          "label": "Translate Y",
+          "value": 0,
+          "min": -1080,
+          "max": 1080,
+          "step": 1,
+          "unit": "px",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasScale": {
+          "label": "Scale",
+          "value": 1,
+          "min": 0.1,
+          "max": 4,
+          "step": 0.01,
+          "unit": "×",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        },
+        "canvasRotation": {
+          "label": "Rotate",
+          "value": 0,
+          "min": -360,
+          "max": 360,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "transform",
+          "sample": "copy"
+        }
+      }
+    },
+    {
       "kind": "outline",
       "name": "Outline",
       "category": "Shape",
@@ -1054,6 +2393,12 @@
           "id": "shape",
           "type": "shape",
           "required": true
+        },
+        {
+          "id": "strokeColour",
+          "type": "palette",
+          "required": false,
+          "label": "Stroke colour"
         }
       ],
       "bypass": "shape",
@@ -1066,6 +2411,143 @@
           "step": 1,
           "unit": "px",
           "type": "number",
+          "sample": "point"
+        },
+        "overrideColour": {
+          "label": "Override incoming colour",
+          "value": false,
+          "type": "boolean"
+        },
+        "strokeColour": {
+          "label": "Stroke colour",
+          "value": "#ffffff",
+          "type": "color",
+          "section": "stroke"
+        },
+        "strokeOpacity": {
+          "label": "Stroke opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "point"
+        },
+        "strokePaintMode": {
+          "label": "Stroke mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeStops": {
+          "label": "Stroke colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops",
+          "section": "stroke"
+        },
+        "strokeAngle": {
+          "label": "Stroke angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "section": "stroke",
+          "sample": "point"
+        },
+        "strokeOffset": {
+          "label": "Stroke offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "point"
+        },
+        "strokeRepeat": {
+          "label": "Stroke repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeInterpolation": {
+          "label": "Stroke interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeProjection": {
+          "label": "Stroke projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select",
+          "section": "stroke"
+        },
+        "strokeGradientScale": {
+          "label": "Stroke gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "point"
+        },
+        "strokeGradientSmooth": {
+          "label": "Stroke gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
+          "sample": "point"
+        },
+        "strokeColourDrift": {
+          "label": "Stroke colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "section": "stroke",
           "sample": "point"
         },
         "canvasX": {
@@ -1959,10 +3441,248 @@
       }
     },
     {
+      "kind": "wave",
+      "name": "Wave",
+      "category": "Values",
+      "hidden": false,
+      "description": "Reusable repeating pattern for displacement, colour and materials. Sample across the canvas, along a path, per copy or uniformly. Connect Time to retime it.",
+      "output": "signal",
+      "inputs": [
+        {
+          "id": "time",
+          "type": "signal",
+          "required": false
+        }
+      ],
+      "bypass": null,
+      "params": {
+        "domain": {
+          "label": "Sample by",
+          "value": "spatial",
+          "options": [
+            "spatial",
+            "path",
+            "copy",
+            "uniform"
+          ],
+          "type": "select"
+        },
+        "wave": {
+          "label": "Waveform",
+          "value": "sine",
+          "options": [
+            "sine",
+            "triangle",
+            "square",
+            "sawtooth"
+          ],
+          "type": "select"
+        },
+        "frequency": {
+          "label": "Frequency",
+          "value": 2.2,
+          "min": 0,
+          "max": 24,
+          "step": 0.05,
+          "unit": "",
+          "type": "number",
+          "sample": "context"
+        },
+        "speed": {
+          "label": "Motion speed",
+          "value": 0.12,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "Hz",
+          "type": "number",
+          "sample": "context"
+        },
+        "angle": {
+          "label": "Angle",
+          "value": 45,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "context"
+        },
+        "phase": {
+          "label": "Phase",
+          "value": 0,
+          "min": -360,
+          "max": 360,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "context"
+        },
+        "min": {
+          "label": "Minimum",
+          "value": 0,
+          "min": -2000,
+          "max": 2000,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "context"
+        },
+        "max": {
+          "label": "Maximum",
+          "value": 1,
+          "min": -2000,
+          "max": 2000,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "context"
+        }
+      }
+    },
+    {
+      "kind": "colour",
+      "name": "Colour",
+      "category": "Colour",
+      "hidden": false,
+      "description": "One reusable solid colour and opacity. Connect to any renderer’s Colour input.",
+      "output": "palette",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "signal",
+          "required": false
+        }
+      ],
+      "bypass": null,
+      "params": {
+        "colour": {
+          "label": "Colour",
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "opacity": {
+          "label": "Opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "mode": {
+          "label": "Mode",
+          "value": "solid",
+          "options": [
+            "solid",
+            "linear",
+            "radial",
+            "angular",
+            "diamond"
+          ],
+          "type": "select"
+        },
+        "stops": {
+          "label": "Colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops"
+        },
+        "angle": {
+          "label": "Angle",
+          "value": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "offset": {
+          "label": "Offset",
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "repeat": {
+          "label": "Repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select"
+        },
+        "interpolation": {
+          "label": "Interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select"
+        },
+        "projection": {
+          "label": "Projection",
+          "value": "canvas",
+          "options": [
+            "canvas",
+            "contour"
+          ],
+          "type": "select"
+        },
+        "gradientScale": {
+          "label": "Gradient scale",
+          "value": 1.85,
+          "min": 0.05,
+          "max": 8,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "gradientSmooth": {
+          "label": "Gradient softness",
+          "value": 0.65,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "colourDrift": {
+          "label": "Colour drift",
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        }
+      }
+    },
+    {
       "kind": "palette",
       "name": "Gradient",
       "category": "Colour",
-      "hidden": false,
+      "hidden": true,
       "description": "Map a shared value into colours. With no Value connected, use the regular image gradient.",
       "output": "palette",
       "inputs": [
@@ -1994,6 +3714,60 @@
           "label": "Offset",
           "value": 0,
           "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "point"
+        },
+        "stops": {
+          "label": "Colour stops",
+          "value": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "type": "stops"
+        },
+        "angle": {
+          "label": "Angle",
+          "value": 45,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "point"
+        },
+        "interpolation": {
+          "label": "Interpolation",
+          "value": "linear",
+          "options": [
+            "linear",
+            "smooth",
+            "constant"
+          ],
+          "type": "select"
+        },
+        "repeat": {
+          "label": "Repeat",
+          "value": "clamp",
+          "options": [
+            "clamp",
+            "repeat",
+            "mirror"
+          ],
+          "type": "select"
+        },
+        "opacity": {
+          "label": "Opacity",
+          "value": 1,
+          "min": 0,
           "max": 1,
           "step": 0.01,
           "unit": "",
@@ -2251,7 +4025,7 @@
       "name": "Silhouette Spread",
       "category": "Effects",
       "hidden": false,
-      "description": "Light travels from the silhouette along its normals. Plug this reusable effect stack into Optical or Fluid.",
+      "description": "Light travels from the silhouette along its normals. Plug this reusable effect stack into Contour Light or Fluid.",
       "output": "effects",
       "inputs": [
         {
@@ -2522,7 +4296,7 @@
     {
       "kind": "fluid",
       "name": "Fluid",
-      "category": "Light",
+      "category": "Renderers",
       "hidden": false,
       "description": "An advected 2D fluid with pressure projection, viscosity, vorticity and dye transport. Seeking rebuilds a deterministic cache from time zero.",
       "output": "image",
@@ -2535,7 +4309,8 @@
         {
           "id": "palette",
           "type": "palette",
-          "required": false
+          "required": false,
+          "label": "Colour"
         },
         {
           "id": "field",
@@ -2703,7 +4478,9 @@
             "192",
             "256",
             "384",
-            "512"
+            "512",
+            "768",
+            "1024"
           ],
           "type": "select"
         },
@@ -2737,13 +4514,241 @@
           "label": "Background",
           "value": "#070b22",
           "type": "color"
+        },
+        "localColour": {
+          "label": "Colour",
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "localOpacity": {
+          "label": "Colour opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "legacyPalette": {
+          "label": "Legacy blue gradient",
+          "value": false,
+          "type": "boolean"
+        },
+        "driftAngle": {
+          "label": "Drift angle",
+          "value": 45,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "°",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "fluidity": {
+          "label": "Fluidity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "reach": {
+          "label": "Light reach",
+          "value": 0.55,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "falloff": {
+          "label": "Light falloff",
+          "value": 1.8,
+          "min": 0.2,
+          "max": 6,
+          "step": 0.05,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "rim": {
+          "label": "Source rim",
+          "value": 0.26,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "shapeFill": {
+          "label": "Source fill",
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "pulse": {
+          "label": "Emission pulse",
+          "value": 0.04,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "grain": {
+          "label": "Grain",
+          "value": 0.18,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "sourceDetail": {
+          "label": "Source detail",
+          "value": "768",
+          "options": [
+            "512",
+            "768",
+            "1536",
+            "2048"
+          ],
+          "type": "select"
+        },
+        "colourSource": {
+          "label": "Colour source",
+          "value": "inherit",
+          "options": [
+            "inherit",
+            "local"
+          ],
+          "type": "select"
+        }
+      }
+    },
+    {
+      "kind": "lightFan",
+      "name": "Light Fan",
+      "category": "Renderers",
+      "hidden": false,
+      "description": "Soft mirrored colour fans with outward gradient motion and a travelling horizon. Positive fan speed moves up above the horizon and down below it; positive horizon speed travels left.",
+      "output": "image",
+      "inputs": [
+        {
+          "id": "palette",
+          "type": "palette",
+          "required": false
+        },
+        {
+          "id": "background",
+          "type": "image",
+          "required": false
+        }
+      ],
+      "bypass": "background",
+      "params": {
+        "x": {
+          "label": "Origin X",
+          "value": 0,
+          "min": -50,
+          "max": 150,
+          "step": 0.1,
+          "unit": "%",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "y": {
+          "label": "Horizon Y",
+          "value": 53,
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "unit": "%",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "spread": {
+          "label": "Fan spread",
+          "value": 35,
+          "min": 1,
+          "max": 100,
+          "step": 0.1,
+          "unit": "°",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "reach": {
+          "label": "Light reach",
+          "value": 180,
+          "min": 10,
+          "max": 400,
+          "step": 1,
+          "unit": "%",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "intensity": {
+          "label": "Intensity",
+          "value": 1,
+          "min": 0,
+          "max": 3,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "reflection": {
+          "label": "Reflection",
+          "value": 0.72,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "speed": {
+          "label": "Outward motion",
+          "value": 0.08,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "Hz",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "horizonSpeed": {
+          "label": "Horizon motion",
+          "value": 0.1,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "Hz",
+          "type": "number",
+          "sample": "uniform"
+        },
+        "background": {
+          "label": "Background",
+          "value": "#01030e",
+          "type": "color"
         }
       }
     },
     {
       "kind": "optical",
-      "name": "Optical",
-      "category": "Light",
+      "name": "Contour Light",
+      "category": "Renderers",
       "hidden": false,
       "description": "Render editable paths as light, with optional material, background and procedural effect inputs.",
       "output": "image",
@@ -2756,7 +4761,8 @@
         {
           "id": "palette",
           "type": "palette",
-          "required": false
+          "required": false,
+          "label": "Colour"
         },
         {
           "id": "field",
@@ -2852,6 +4858,35 @@
           "options": [
             "canvas",
             "gpu"
+          ],
+          "type": "select"
+        },
+        "localColour": {
+          "label": "Colour",
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "localOpacity": {
+          "label": "Colour opacity",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "type": "number",
+          "sample": "point"
+        },
+        "legacyPalette": {
+          "label": "Legacy blue gradient",
+          "value": false,
+          "type": "boolean"
+        },
+        "colourSource": {
+          "label": "Colour source",
+          "value": "inherit",
+          "options": [
+            "inherit",
+            "local"
           ],
           "type": "select"
         }

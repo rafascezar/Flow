@@ -1,6 +1,8 @@
-# Liquid Light · Nodes Lab — professional handoff
+# Flow — developer handoff
 
-Prepared for Rafa on **14 November 2026**. This is the starting point for a developer, designer, or AI assistant taking over the project.
+The app was renamed from Liquid Light · Nodes Lab to Flow 2.0 on 16 November 2026. The UI uses automatic incremental release versions (2.0, 2.01, 2.02…). Read [release versioning](docs/handoff/11-releases-and-versioning.md) for the build/publishing contract. Existing graph formats, saved documents, storage keys and repository identity remain compatible.
+
+The original handoff was prepared on 14 November 2026. This GitHub snapshot was refreshed on 27 November 2026 from deployed Flow 2.65.
 
 ## What this project is
 
@@ -8,9 +10,11 @@ A working browser-based procedural graphics editor for vector geometry, reusable
 
 The defining requirement is that **a generator describes a reusable value, and each consumer decides where to sample it**. The same Noise can distort a contour, vary glow, and distribute palette colours. The design draws on Cavalry and Houdini concepts; it does not contain their software or reproduce their complete engines.
 
+Current document organization: see [independent projects and snapshots](docs/handoff/13-projects.md) for project IDs, local recovery, migration and per-project cloud revisions.
+
 ## First hour
 
-1. Read this file and [the product decisions](docs/handoff/01-product-and-decisions.md).
+1. Read [AGENTS.md](AGENTS.md), this file and [the product decisions](docs/handoff/01-product-and-decisions.md).
 2. Install a Node version satisfying Vite's requirement: Node 20.19+ or Node 22.12+; this snapshot was verified with Node 24.22.1. Install Git and npm.
 3. From the repository root run `npm ci`, then `npm test`, then `npm run build`.
 4. Run `npm run dev` and open the exact local address printed by Vite. The editor works locally; hosted cloud sign-in/storage are not configured in this development server.
@@ -30,7 +34,7 @@ The defining requirement is that **a generator describes a reusable value, and e
 
 ## Snapshot boundaries
 
-- Application source baseline: `6d49470fb85939cffeecbb543a0f6202e15a293d` (the published interaction/material-preview update). The handoff adds documentation, reference examples and packaging utilities. The archive's `manifest.json` records its exact source commit.
+- Live source baseline for this GitHub snapshot is Flow 2.65 at Sites commit `ed54ba611d39f9d9323f0b5d0338fdd1911503c1`. GitHub has its own commit IDs. The earlier handoff archive records its own baseline in `manifest.json`.
 - Hosted project: `appgprj_6af79216490c8191a11a3d617342e4c5`; [live application](https://liquid-light-nodes-lab.orafacezar.chatgpt.site/). Existing visitor access is owner-only. Moving source to another repository does not move or change this hosting/access configuration.
 - Source has a lockfile and available Git history. A Git bundle in the handoff preserves the history reachable at packaging time without copying repository credentials/configuration.
 - Production persistence uses **R2**, binding `BUCKET`. D1 is not used. The hosted identity boundary supplies `oai-authenticated-user-id`; it must be replaced by verified server-side identity when leaving that environment.
@@ -39,11 +43,11 @@ The defining requirement is that **a generator describes a reusable value, and e
 - No hosting tokens, account sessions, API keys, browser profiles or `node_modules` are included. Dependency source is reacquired with `npm ci`; third-party licence texts and the lockfile are included.
 - This is a point-in-time handoff, not automatic ongoing backup. Files on another device that were never synced/exported are outside this snapshot.
 
-## GitHub recommendation
+## Continue from GitHub
 
-Use a **private repository owned by Rafa** as the canonical source, with readable commits, issues and tagged releases. Put the Markdown documents beside the code. Keep personal/cloud data backups in private backup storage or private release attachments, not ordinary source commits. A second AI can clone/read the repository or receive this ZIP; it does not need this conversation to understand the architecture.
+Clone [rafascezar/liquid-light-nodes-lab](https://github.com/rafascezar/liquid-light-nodes-lab), open the checkout in your editor or coding assistant, and give it [the continuation brief](docs/handoff/09-working-with-another-ai.md). The source map, tests, and examples are all in that checkout. Work on a branch and keep personal studies and cloud exports outside the repository.
 
-The Site's existing Git repository is not evidence of a GitHub repository in Rafa's account. This handoff prepares the material for GitHub; it does not create a new account/repository or change the live deployment. Instructions for importing the bundled history are in [backup and restore](docs/handoff/10-backup-and-restore.md).
+GitHub's public source and the owner-only Sites deployment are separate. See [GitHub import provenance](GITHUB_IMPORT.md) and the [deployment and migration guide](docs/handoff/07-running-deploying-and-migrating.md).
 
 ## Ownership and verification
 

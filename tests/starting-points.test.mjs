@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {STARTING_POINTS,startingPoint} from '../src/starting-points.js';import {evaluate,cleanGraph} from '../src/model.js';import {settingsFor} from '../src/gpu-renderer.js';
+test('original Fluid starting points are independent editable graphs with the PS silhouette',()=>{
+ const original=STARTING_POINTS.filter(p=>p.id.startsWith('v2-'));assert.equal(original.length,8);
+ for(const p of original){const g=startingPoint(p.id),r=evaluate(g);assert.equal(r.error,null,p.name);assert.equal(g.nodes.find(n=>n.id==='graphic').data.paths.length,3);assert.ok(g.nodes.find(n=>n.id==='graphic').data.paths.every(p=>p.closed&&p.fill));const restored=cleanGraph(JSON.parse(JSON.stringify(g)));assert.deepEqual(restored.nodes,g.nodes);assert.deepEqual(restored.edges.map(({id,...e})=>e),g.edges.map(({id,...e})=>e));const settings=settingsFor(r.value.layers[0],0);for(const key of ['flowSpeed','turbulence','eddySize','swirl','viscosity','lifetime'])if(p.values[key]!==undefined&&!p.values.fieldTargets?.[key])assert.equal(settings[key],p.values[key],p.name+': '+key);assert.equal(settings.gradientType,p.palette.gradientType||'linear');assert.deepEqual(settings.stops,p.palette.stops.map(([colour,position])=>({colour,position})));assert.equal(settings.background,p.palette.background);}
+ const first=startingPoint('v2-orbit-cyan');first.nodes[0].data.paths[0].points[0][0]=0;assert.notEqual(startingPoint('v2-orbit-cyan').nodes[0].data.paths[0].points[0][0],0);
+});
+test('Cyan orbit uses original orbital motion, six-stop contour colour and independent source transform',()=>{
+ const g=startingPoint('v2-orbit-cyan'),layer=evaluate(g).value.layers[0],s=settingsFor(layer,0);assert.equal(s.direction,'orbit');assert.equal(s.flowSpeed,.2);assert.equal(s.momentum,.9);assert.equal(s.diffusion,.07);assert.equal(s.glowStrength,.7);assert.equal(s.reach,.8);assert.equal(s.grain,.02);assert.equal(layer.palette.projection,'contour');assert.equal(s.stops.length,6);assert.equal(g.nodes[0].data.params.scale,1080*.57/700);
+});

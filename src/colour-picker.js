@@ -1,0 +1,4 @@
+export const SWATCHES=['#ffffff','#e5e5e5','#a3a3a3','#525252','#262626','#000000','#071678','#147aff','#53a7ff','#cbf8ff','#7e45ff','#c2a4ff','#f5b8ef','#e9479d','#ff5265','#b91c3b','#ff7338','#f8a145','#f4d35e','#fff0b5','#14b8a6','#73d8bd','#96cb59','#d5e8b0'];
+export function hexToHSV(hex){const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0;if(d)h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;return {h:(h*60+360)%360,s:max?d/max:0,v:max};}
+export function hsvToHex(h,s,v){const c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c,rgb=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return '#'+rgb.map(n=>Math.round((n+m)*255).toString(16).padStart(2,'0')).join('');}
+export function cleanSwatches(raw){return Array.isArray(raw)?[...new Set(raw.filter(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)).map(v=>v.toLowerCase()))].slice(0,48):[];}

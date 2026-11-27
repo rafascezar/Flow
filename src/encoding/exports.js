@@ -73,7 +73,7 @@ export async function renderSequence(engine,settings,options,onProgress=()=>{},c
  const backgroundAlpha=options.transparent?0:settings.bgAlpha;
  const manifest={format:'liquid-light-sequence',version:1,width:options.width,height:options.height,fps,frameCount:frames,duration:frames/fps,startTime,transparent:backgroundAlpha<1,backgroundAlpha,settings};
  files.push({name:'project.json',blob:new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'})});
- files.push({name:'README.txt',blob:new Blob([`Liquid Light Studio\n\n${frames} frames at ${fps} fps. ${options.width} x ${options.height}.\n\nImport frames/light_00000.png as a PNG image sequence. Set the interpretation to ${fps} fps in your animation or editing software.\n${backgroundAlpha<1?'RGBA transparency is included.':'The chosen background is included.'}\n`],{type:'text/plain'})});
+ files.push({name:'README.txt',blob:new Blob([`Flow\n\n${frames} frames at ${fps} fps. ${options.width} x ${options.height}.\n\nImport frames/light_00000.png as a PNG image sequence. Set the interpretation to ${fps} fps in your animation or editing software.\n${backgroundAlpha<1?'RGBA transparency is included.':'The chosen background is included.'}\n`],{type:'text/plain'})});
  const blob=await makeZip(files,p=>onProgress(.85+p*.15,'Packing the PNG sequence'),cancelled);return {blob,extension:'zip',frames,fps,duration:frames/fps};
 }
 export async function recordVideo(engine,settings,options,onProgress=()=>{},cancelled=()=>false){

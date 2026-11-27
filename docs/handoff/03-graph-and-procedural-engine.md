@@ -70,3 +70,11 @@ Reusable group assets are independent snapshots, not linked components with auto
 6. Update sample graphs and regenerate the reference. For incompatible saved-data changes introduce a deliberate migration/version strategy.
 
 See [node reference](../reference/nodes.md) and [machine-readable registry](../reference/nodes.json) for every current schema. Those files describe current built-in defaults, not every possible dynamically exposed group interface.
+
+## Wave and displacement (Flow 2.03)
+
+Wave is a reusable scalar generator with spatial, path, copy and uniform domains; sine, triangle, square and sawtooth waveforms; frequency, signed motion speed, angle, phase and output range. Its optional Time input overrides composition time. Spatial frequency uses the historical Deform scale (0.006 × sqrt(2) radians per pixel along its angle), preserving the old sine result at 45 degrees. Wave defaults to 0–1; Displace subtracts Neutral value (default 0.5) and multiplies by Amount. Therefore Amount 54 matches legacy Deform Amount 27. New starters use Wave + Displace. Deform is hidden from creation menus but its evaluator/schema remain unchanged for saved documents, driven properties and nested groups; no destructive automatic migration is performed. LFO remains the existing amplitude/centre-oriented temporal generator.
+
+## Universal node enable/disable
+
+Every node exposes Disable node / Enable node (B shortcut), retaining the serialised `data.bypassed` flag for compatibility. Modifier nodes pass their main input through. Effects pass the earlier effects stack through. Sources contribute no geometry, colour, field, material or value; disabled numeric drivers restore the consumer's stored manual value. Renderers and Output produce empty images. Disabled nodes skip their own parameter drivers and unused inputs; missing required inputs do not cause disabled-node errors. Previewing a disabled non-geometric source shows an empty image. Connections and settings remain intact and disabled state survives import, history and cloud save.

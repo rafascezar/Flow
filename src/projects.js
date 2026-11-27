@@ -1,0 +1,10 @@
+import {cleanGraph,clamp} from './model.js';
+export const LEGACY_PROJECT='legacy';
+export const validProjectId=id=>id==='legacy'||typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id);
+export function projectId(id){if(!validProjectId(id))throw new Error('Invalid project identity.');return id;}
+export const blankProject=name=>({version:1,name:String(name||'Untitled project').trim().slice(0,80)||'Untitled project',nodes:[],edges:[],preview:null,duration:6});
+const view=(raw,canvas=false)=>raw&&Number.isFinite(raw.x)&&Number.isFinite(raw.y)&&Number.isFinite(raw.zoom)?{x:clamp(raw.x,-100000,100000),y:clamp(raw.y,-100000,100000),zoom:clamp(raw.zoom,canvas ? .1 : .05,canvas ? 8 : 4)}:null;
+export function cleanProject(raw,id=raw?.id){projectId(id);const document=cleanGraph(raw.document);return {id,name:document.name,document,time:clamp(Number(raw.time)||0,0,document.duration),created:Number(raw.created)||Date.now(),saved:Number(raw.saved)||Date.now(),canvasView:view(raw.canvasView,true),graphView:view(raw.graphView),...(typeof raw.revision==='string'?{revision:raw.revision}:{}),dirty:!!raw.dirty,thumbnail:typeof raw.thumbnail==='string'&&raw.thumbnail.length<400000&&/^data:image\/(webp|png);base64,[a-zA-Z0-9+/]+=*$/.test(raw.thumbnail)?raw.thumbnail:null};}
+export function projectSummary(p){return {id:p.id,name:p.name||p.document.name,saved:p.saved,created:p.created,nodes:p.document?.nodes.length??p.nodes,cloud:!!p.cloud,dirty:!!p.dirty,thumbnail:p.thumbnail||null};}
+export function mergeProjects(local,remote){const map=new Map();for(const p of remote)map.set(p.id,p);for(const p of local){const old=map.get(p.id);map.set(p.id,{...old,...(p.dirty||!old||p.saved>=old.saved?p:old),local:true,cloud:!!old?.cloud,thumbnail:p.thumbnail||old?.thumbnail||null});}return [...map.values()].sort((a,b)=>b.saved-a.saved);}
+export const projectSignature=p=>JSON.stringify({document:p.document,time:p.time,canvasView:p.canvasView||null,graphView:p.graphView||null,thumbnail:p.thumbnail||null});

@@ -44,6 +44,48 @@
           "detail": 256,
           "individualRadii": false,
           "reverse": false,
+          "fillColour": "#ffffff",
+          "fillOpacity": 1,
+          "fillPaintMode": "solid",
+          "fillStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "fillAngle": 0,
+          "fillOffset": 0,
+          "fillRepeat": "clamp",
+          "fillInterpolation": "linear",
+          "fillProjection": "canvas",
+          "fillGradientScale": 1.85,
+          "fillGradientSmooth": 0.65,
+          "fillColourDrift": 0,
+          "strokeColour": "#ffffff",
+          "strokeOpacity": 1,
+          "strokePaintMode": "solid",
+          "strokeStops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "strokeAngle": 0,
+          "strokeOffset": 0,
+          "strokeRepeat": "clamp",
+          "strokeInterpolation": "linear",
+          "strokeProjection": "canvas",
+          "strokeGradientScale": 1.85,
+          "strokeGradientSmooth": 0.65,
+          "strokeColourDrift": 0,
           "scale": 1
         }
       }
@@ -63,7 +105,21 @@
           "a": "#071678",
           "b": "#147aff",
           "c": "#cbf8ff",
-          "offset": 0
+          "offset": 0,
+          "stops": [
+            {
+              "colour": "#000000",
+              "position": 0
+            },
+            {
+              "colour": "#ffffff",
+              "position": 1
+            }
+          ],
+          "angle": 45,
+          "interpolation": "linear",
+          "repeat": "clamp",
+          "opacity": 1
         }
       }
     },
@@ -90,7 +146,7 @@
       },
       "data": {
         "kind": "optical",
-        "label": "Optical",
+        "label": "Contour Light",
         "bypassed": false,
         "params": {
           "glow": 38,
@@ -100,28 +156,32 @@
           "stretch": 30,
           "speed": 0.035,
           "background": "#070b22",
-          "renderer": "canvas"
+          "renderer": "canvas",
+          "localColour": "#ffffff",
+          "localOpacity": 1,
+          "legacyPalette": false,
+          "colourSource": "inherit"
         }
       }
     }
   ],
   "edges": [
     {
-      "id": "edge-587e1c46-7",
+      "id": "edge-45cb75a6-c",
       "source": "shapes1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "shape"
     },
     {
-      "id": "edge-11bf329f-a",
+      "id": "edge-ed976d5f-2",
       "source": "palette1",
       "target": "optical1",
       "sourceHandle": "out",
       "targetHandle": "palette"
     },
     {
-      "id": "edge-65c2f173-e",
+      "id": "edge-b0be0add-b",
       "source": "optical1",
       "target": "output1",
       "sourceHandle": "out",

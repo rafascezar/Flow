@@ -34,7 +34,7 @@ for(const n of nodes){
   }
 }
 await writeFile('docs/reference/nodes.md',md);
-const examples=[['starter',starter()],['shared-noise',sharedNoiseStudy()],...['shapes','glass','fluid','effects'].map(key=>[key,featureStudy(key)])];
+const examples=[['starter',starter()],['shared-noise',sharedNoiseStudy()],...['shapes','glass','fluid','effects','edgeEmitter'].map(key=>[key==='edgeEmitter'?'edge-emitter':key,featureStudy(key)])];
 let index='# Native example graphs\n\nImport a `.llnodes.json` through the editor. These are built-in examples, not personal saved studies. Regenerate with `node scripts/export-reference.mjs`.\n\n| File | Study | Nodes | Edges |\n| --- | --- | --- | --- |\n';
 for(const [key,raw]of examples){const graph=cleanGraph({...raw,edges:raw.edges.map((e,i)=>({...e,id:`example-edge-${i+1}`}))});await writeFile(`examples/${key}.llnodes.json`,JSON.stringify(graph,null,2)+'\n');index+=`| [${key}.llnodes.json](${key}.llnodes.json) | ${graph.name} | ${graph.nodes.length} | ${graph.edges.length} |\n`;}
 await writeFile('examples/README.md',index);
@@ -44,5 +44,6 @@ await writeFile('docs/reference/dependencies.json',JSON.stringify({format:'liqui
 let notices='# Third-party notices\n\nGenerated from licence/notice files present in installed packages. The lockfile inventory also lists optional packages not installed on this platform. These notices do not license the project itself or user-imported art. Preserve relevant upstream notices when distributing bundled code.\n';
 let found=0;
 for(const p of dependencies){let files;try{files=await readdir(p.path);}catch{continue;}const licenses=files.filter(name=>/^(licen[sc]e|notice|copyright)(\.|$)/i.test(name)).sort();for(const name of licenses){let body;try{body=await readFile(`${p.path}/${name}`,'utf8');}catch{continue;}if(body.length>1_000_000)throw new Error('Unexpectedly large licence file');notices+=`\n## ${p.name} ${p.version} — ${name}\n\nDeclared licence: ${p.license}.\n\n\`\`\`text\n${body.trim()}\n\`\`\`\n`;found++;}}
+notices+='\n## Bundled typography\n\nFlow Sans, Flow Serif and Flow Mono are renamed Latin-subset derivatives of Liberation Fonts 2, with matching vector glyph data. Copyright 2012 Red Hat, Inc.; digitized data copyright 2010 Google Corporation. Licensed under SIL Open Font License 1.1. Full licence and attribution: public/assets/fonts/LICENSE.txt. Regenerate with scripts/build-font-outlines.py using fontTools and Liberation 2 source fonts.\n';
 await writeFile('THIRD_PARTY_NOTICES.md',notices);
 console.log(JSON.stringify({nodes:nodes.length,visible:nodes.filter(n=>!n.hidden).length,examples:examples.length,lockedPackages:dependencies.length,licenseFiles:found}));
